@@ -1,3 +1,5 @@
-# ai-support-orchestrator
+﻿# ai-support-orchestrator
 
 ## Dev
+
+Backend lives in `backend/`.
