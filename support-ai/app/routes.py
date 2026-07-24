@@ -2,7 +2,7 @@
 
 from fastapi import APIRouter, File, HTTPException, UploadFile
 
-from .grok_client import GrokClient
+from ..ai.clients import GrokClient
 from .models import AnswerResponse, Citation, QuestionRequest, UploadResponse
 from .parsers import extract_text
 from .store import InMemoryVectorStore, chunk_text
