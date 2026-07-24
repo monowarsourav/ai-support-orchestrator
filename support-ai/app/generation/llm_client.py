@@ -5,6 +5,6 @@ from ..core.config import settings
 
 class LLMClient:
     def __init__(self) -> None:
-        self.model = settings.xai_model
-        self.base_url = settings.xai_base_url
-        self.api_key = settings.xai_api_key
+        self.model = settings.groq_model
+        self.base_url = settings.groq_base_url
+        self.api_key = settings.groq_api_key

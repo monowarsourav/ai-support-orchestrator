@@ -6,7 +6,7 @@ from ..core.settings import AISettings, load_ai_settings
 from ..prompts import load_prompt
 
 
-class GrokClient:
+class GroqClient:
     def __init__(self, settings: AISettings | None = None) -> None:
         self.settings = settings or load_ai_settings()
         self.system_prompt = load_prompt()
@@ -34,7 +34,7 @@ class GrokClient:
     def _fallback_answer(self, question: str, context: str) -> str:
         preview = context[:1200].strip()
         return (
-            "Grok API key not configured, so this is a local fallback answer.\n\n"
+            "Groq API key not configured, so this is a local fallback answer.\n\n"
             f"Question: {question}\n\n"
             f"Relevant context preview:\n{preview}"
         )

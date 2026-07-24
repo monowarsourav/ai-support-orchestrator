@@ -1,27 +1,32 @@
 ﻿from __future__ import annotations
 
-from fastapi import APIRouter, File, HTTPException, UploadFile
+from fastapi import APIRouter, HTTPException
 
-from ...api.dependencies import get_llm_client, get_retriever, get_vector_store
-from ...api.schemas import AnswerResponse, Citation, QuestionRequest, UploadResponse
+from ...api.dependencies import get_retriever
+from ...api.schemas import AnswerResponse, Citation, QuestionRequest
 from ...generation.response_generator import ResponseGenerator
 from ...retrieval.context_builder import build_context
-from ...workflows.ingestion_workflow import IngestionWorkflow
 from ...workflows.rag_workflow import RagWorkflow
 
-router = APIRouter(prefix="/api", tags=["chat"])
+router = APIRouter(prefix='/api', tags=['chat'])
 
 
-@router.post("/chat", response_model=AnswerResponse)
+@router.post('/qa', response_model=AnswerResponse)
 async def chat(payload: QuestionRequest) -> AnswerResponse:
     retriever = get_retriever()
-    results = retriever.search(payload.session_id, payload.question, payload.top_k)
+    results = retriever.search(payload.document_id, payload.question, payload.top_k)
     if not results:
-        raise HTTPException(status_code=404, detail="No relevant chunks found for this session")
+        raise HTTPException(status_code=404, detail='No relevant chunks found for this document')
     context = build_context(results)
-    answer = await RagWorkflow().answer(payload.question, context)
+    answer = await RagWorkflow(ResponseGenerator()).answer(payload.question, context)
     citations = [
-        Citation(chunk_id=chunk.chunk_id, source=chunk.source, score=score, text=chunk.text)
-        for chunk, score in results
+        Citation(
+            chunk_id=hit.chunk.chunk_id,
+            source=hit.chunk.source,
+            score=hit.score,
+            text=hit.chunk.text,
+            metadata=hit.chunk.metadata,
+        )
+        for hit in results
     ]
-    return AnswerResponse(session_id=payload.session_id, answer=answer, citations=citations)
+    return AnswerResponse(document_id=payload.document_id, answer=answer, citations=citations)

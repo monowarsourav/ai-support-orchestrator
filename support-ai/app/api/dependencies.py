@@ -1,17 +1,21 @@
 ﻿from __future__ import annotations
 
-from fastapi import Depends
+import os
 
 from ..generation.llm_client import LLMClient
 from ..retrieval.retriever import Retriever
-from ..storage.vector_store import InMemoryVectorStore
+from ..storage.vector_store import QdrantVectorStore
 
-_store = InMemoryVectorStore()
+_store = QdrantVectorStore(
+    collection_name=os.getenv('QDRANT_COLLECTION', 'kb_chunks'),
+    url=os.getenv('QDRANT_URL'),
+    api_key=os.getenv('QDRANT_API_KEY'),
+)
 _retriever = Retriever(_store)
 _llm = LLMClient()
 
 
-def get_vector_store() -> InMemoryVectorStore:
+def get_vector_store() -> QdrantVectorStore:
     return _store
 
 

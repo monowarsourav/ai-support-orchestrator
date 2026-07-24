@@ -13,9 +13,9 @@ PROMPTS_DIR = BASE_DIR / "app" / "prompts"
 class Settings:
     app_name: str = "AI Support Orchestrator"
     app_version: str = "0.1.0"
-    xai_api_key: str = os.getenv("XAI_API_KEY", "")
-    xai_base_url: str = os.getenv("XAI_BASE_URL", "https://api.x.ai/v1").rstrip("/")
-    xai_model: str = os.getenv("XAI_MODEL", "grok-2-latest")
+    groq_api_key: str = os.getenv("GROQ_API_KEY", "")
+    groq_base_url: str = os.getenv("GROQ_BASE_URL", "https://api.groq.com/openai/v1").rstrip("/")
+    groq_model: str = os.getenv("GROQ_MODEL", "llama-3.1-70b-versatile")
 
 
 settings = Settings()

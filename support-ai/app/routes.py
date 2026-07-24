@@ -2,14 +2,14 @@
 
 from fastapi import APIRouter, File, HTTPException, UploadFile
 
-from ..ai.clients import GrokClient
+from ..ai.clients import GroqClient
 from .models import AnswerResponse, Citation, QuestionRequest, UploadResponse
 from .parsers import extract_text
 from .store import InMemoryVectorStore, chunk_text
 
 router = APIRouter(prefix="/api")
 store = InMemoryVectorStore()
-grok_client = GrokClient()
+groq_client = GroqClient()
 
 
 @router.post("/upload", response_model=UploadResponse)
@@ -42,7 +42,7 @@ async def qa(payload: QuestionRequest) -> AnswerResponse:
         raise HTTPException(status_code=404, detail="No relevant chunks found for this session")
 
     context = "\n\n".join(chunk.text for chunk, _ in matches)
-    answer = await grok_client.answer(payload.question, context)
+    answer = await groq_client.answer(payload.question, context)
     citations = [
         Citation(chunk_id=chunk.chunk_id, source=chunk.source, score=score, text=chunk.text)
         for chunk, score in matches

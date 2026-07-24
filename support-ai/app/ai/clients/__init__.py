@@ -1,5 +1,5 @@
 ﻿from __future__ import annotations
 
-from .grok import GrokClient
+from .grok import GroqClient
 
-__all__ = ["GrokClient"]
+__all__ = ["GroqClient"]

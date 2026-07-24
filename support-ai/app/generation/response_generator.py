@@ -9,7 +9,7 @@ from .prompt_builder import load_prompt
 class ResponseGenerator:
     def __init__(self, client: LLMClient | None = None) -> None:
         self.client = client or LLMClient()
-        self.system_prompt = load_prompt("system_prompt.txt")
+        self.system_prompt = load_prompt("system_prompt.v2.txt")
 
     async def generate(self, question: str, context: str) -> str:
         if not self.client.api_key:
